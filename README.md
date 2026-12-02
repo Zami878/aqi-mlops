@@ -54,6 +54,8 @@ The CI/CD/CT pipeline is the product; a next-day AQI model for **New Delhi** is 
 | CD: image build, smoke test, GHCR release, Pages | Keshav Sharma | `Dockerfile`, `ci.yml` | done |
 | CT: monitor, sensor-fault block, retrain + gate | Keshav Sharma | `src/aqi/retrain`, `ct.yml` | done (real promotion run in Actions: v2, then v3) |
 | Rollback | Keshav Sharma | `rollback.yml` | done (model rollback v2 -> v1 and image rollback both run in Actions) |
+| Security: bandit, pip-audit, Trivy image scan | Keshav Sharma | `ci.yml` (security-scan job, build-smoke) | done (green in Actions on PR #3) |
+| Jenkins pipeline + staging deploy | Keshav Sharma | `Jenkinsfile`, `deploy/jenkins/` | runs on a local Jenkins controller (builds #1, #2 green); not run in GitHub Actions |
 
 A stage is marked **done** only once it runs green in GitHub Actions.
 
@@ -66,6 +68,7 @@ make test          # ruff + pytest
 make leaderboard   # train all models on the time-ordered split, check main model beats persistence
 make monitor       # drift / skill / sensor-fault check -> reports/monitor.json
 make retrain       # monitor -> (if needed) candidate -> promotion gate
+make security      # bandit + pip-audit + Trivy scan of the built image
 make up            # API + Prometheus + Grafana (+ simulated traffic) via docker compose
 ```
 
