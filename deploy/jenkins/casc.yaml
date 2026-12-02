@@ -1,0 +1,31 @@
+jenkins:
+  systemMessage: "AQI MLOps (PB-3): local Jenkins running the repo's Jenkinsfile"
+  numExecutors: 2
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: admin
+          password: "${JENKINS_ADMIN_PASSWORD}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: true
+unclassified:
+  location:
+    url: "http://localhost:18080/"
+jobs:
+  - script: |
+      pipelineJob('aqi-mlops') {
+        description('CI/CD for the AQI MLOps pipeline, defined by the Jenkinsfile in the repo')
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote { url('${AQI_REPO_URL}') }
+                branch('${AQI_BRANCH}')
+              }
+            }
+            scriptPath('Jenkinsfile')
+          }
+        }
+      }
