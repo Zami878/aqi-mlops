@@ -1,0 +1,21 @@
+# Local Jenkins: docker compose -f deploy/jenkins/compose.yml up -d --build  (UI on 127.0.0.1:18080)
+# Set JENKINS_ADMIN_PASSWORD in .env. DOCKER_GID must match the host's docker socket group.
+name: aqi-jenkins
+services:
+  jenkins:
+    build: .
+    ports: ["127.0.0.1:${JENKINS_PORT:-18080}:8080"]
+    environment:
+      JENKINS_ADMIN_PASSWORD: ${JENKINS_ADMIN_PASSWORD:?set JENKINS_ADMIN_PASSWORD in .env}
+      AQI_REPO_URL: ${AQI_REPO_URL:-https://github.com/Zami878/aqi-mlops.git}
+      AQI_BRANCH: ${AQI_BRANCH:-main}
+    group_add: ["${DOCKER_GID:-999}"]
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks: [aqi-ci]
+networks:
+  aqi-ci:
+    name: aqi-ci
+volumes:
+  jenkins_home:

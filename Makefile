@@ -1,4 +1,4 @@
-.PHONY: install test build run fetch validate leaderboard monitor retrain rollback up up-release down
+.PHONY: install test security build run fetch validate leaderboard monitor retrain rollback up up-release down
 
 IMAGE ?= aqi-api:dev
 
@@ -8,6 +8,12 @@ install:
 test:
 	ruff check . && ruff format --check .
 	pytest -v
+
+security:
+	bandit -r src
+	pip-audit --skip-editable
+	docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.77.0 \
+		image --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 $(IMAGE)
 
 build:
 	docker build --build-arg GIT_SHA=$$(git rev-parse --short HEAD 2>/dev/null || echo unknown) -t $(IMAGE) .

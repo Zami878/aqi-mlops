@@ -52,8 +52,11 @@ DEFAULT_PATH = Path("data/delhi_daily.csv")
 
 
 def _get(url: str, params: dict) -> dict:
+    # Only https: urlopen also accepts file:// and other schemes (bandit B310).
+    if urllib.parse.urlsplit(url).scheme != "https":
+        raise ValueError(f"refusing non-https URL: {url}")
     full = f"{url}?{urllib.parse.urlencode(params)}"
-    with urllib.request.urlopen(full, timeout=60) as resp:
+    with urllib.request.urlopen(full, timeout=60) as resp:  # nosec B310 - scheme checked above
         return json.load(resp)
 
 

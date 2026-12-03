@@ -114,3 +114,9 @@ def test_stuck_sensor_is_a_fault_not_an_error():
     rep = validate.validate(df)
     assert rep.ok
     assert any("pm2_5: flat-lined" in f for f in rep.faults)
+
+
+@pytest.mark.parametrize("url", ["file:///etc/passwd", "http://example.com/x", "ftp://host/x"])
+def test_fetch_refuses_non_https_urls(url):
+    with pytest.raises(ValueError, match="non-https"):
+        fetch._get(url, {})
