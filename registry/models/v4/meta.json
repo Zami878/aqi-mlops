@@ -1,0 +1,45 @@
+{
+  "model": "hgb",
+  "features": [
+    "aqi_lag0",
+    "aqi_lag1",
+    "aqi_lag2",
+    "aqi_lag6",
+    "aqi_roll3",
+    "aqi_roll7",
+    "pm2_5_diff1",
+    "pm2_5",
+    "pm10",
+    "no2",
+    "so2",
+    "co",
+    "o3",
+    "temp",
+    "humidity",
+    "wind",
+    "precip",
+    "doy_sin",
+    "doy_cos",
+    "dow"
+  ],
+  "train_start": "2022-08-05",
+  "train_end": "2026-09-07",
+  "holdout_start": "2026-09-08",
+  "holdout_end": "2026-12-06",
+  "holdout": {
+    "mae": 43.13,
+    "rmse": 57.84,
+    "n": 90
+  },
+  "persistence_holdout": {
+    "mae": 44.82,
+    "rmse": 61.19,
+    "n": 90
+  },
+  "data_sha256": "5fe89e00b28e",
+  "trigger": [
+    "lost skill: recent MAE 45.44 >= persistence MAE 45.39 over 30 unseen days"
+  ],
+  "version": "v4",
+  "registered_at": "2026-12-08T13:30:29Z"
+}
