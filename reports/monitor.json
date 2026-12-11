@@ -1,40 +1,41 @@
 {
-  "checked_at": "2026-12-10T17:02:55Z",
+  "checked_at": "2026-12-11T18:28:40Z",
   "simulated": false,
-  "data_end": "2026-12-09",
+  "data_end": "2026-12-10",
   "champion": "v4",
   "validation": {
-    "rows": 1588,
+    "rows": 1589,
     "start": "2022-08-05",
-    "end": "2026-12-09",
+    "end": "2026-12-10",
     "errors": [],
     "faults": [],
     "ok": true
   },
   "psi": {
-    "aqi": 0.5661,
-    "pm2_5": 0.5661,
-    "pm10": 0.1727,
-    "no2": 0.1685,
-    "co": 0.6353,
-    "temp": 0.2075,
-    "humidity": 1.1787,
-    "wind": 1.316
+    "aqi": 0.4827,
+    "pm2_5": 0.4827,
+    "pm10": 0.1626,
+    "no2": 0.144,
+    "co": 0.7899,
+    "temp": 0.3305,
+    "humidity": 1.2478,
+    "wind": 1.1726
   },
   "performance": {
     "n": 30,
-    "mae": 46.31,
-    "persistence_mae": 45.12
+    "mae": 44.62,
+    "persistence_mae": 43.99
   },
   "drift_warnings": [
     "aqi",
     "co",
     "humidity",
     "pm2_5",
+    "temp",
     "wind"
   ],
   "decision": "retrain",
   "reasons": [
-    "lost skill: recent MAE 46.31 >= persistence MAE 45.12 over 30 unseen days"
+    "lost skill: recent MAE 44.62 >= persistence MAE 43.99 over 30 unseen days"
   ]
 }

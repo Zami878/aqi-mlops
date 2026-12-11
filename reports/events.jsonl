@@ -33,3 +33,5 @@
 {"time": "2026-12-09T15:11:40Z", "event": "skipped", "run": "48333069494", "champion": "v4", "candidate": null, "reasons": ["monitor decision: healthy"], "checks": null}
 {"time": "2026-12-10T17:02:55Z", "event": "monitor", "run": "48600236496", "decision": "retrain", "reasons": ["lost skill: recent MAE 46.31 >= persistence MAE 45.12 over 30 unseen days"]}
 {"time": "2026-12-10T17:02:57Z", "event": "rejected", "run": "48600236496", "champion": "v4", "candidate": "v5", "reasons": ["lost skill: recent MAE 46.31 >= persistence MAE 45.12 over 30 unseen days"], "checks": {"predictions_finite": true, "beats_persistence": true, "beats_champion": false}}
+{"time": "2026-12-11T18:28:40Z", "event": "monitor", "run": "48847550000", "decision": "retrain", "reasons": ["lost skill: recent MAE 44.62 >= persistence MAE 43.99 over 30 unseen days"]}
+{"time": "2026-12-11T18:28:41Z", "event": "rejected", "run": "48847550000", "champion": "v4", "candidate": "v5", "reasons": ["lost skill: recent MAE 44.62 >= persistence MAE 43.99 over 30 unseen days"], "checks": {"predictions_finite": true, "beats_persistence": true, "beats_champion": false}}
