@@ -1,22 +1,22 @@
 {
   "train_start": "2022-08-05",
-  "train_end": "2026-09-12",
-  "holdout_start": "2026-09-13",
-  "holdout_end": "2026-12-11",
+  "train_end": "2026-09-13",
+  "holdout_start": "2026-09-14",
+  "holdout_end": "2026-12-12",
   "scores": {
     "persistence": {
-      "mae": 47.46,
-      "rmse": 66.35,
+      "mae": 47.53,
+      "rmse": 66.36,
       "n": 90
     },
     "ridge": {
-      "mae": 46.09,
-      "rmse": 61.21,
+      "mae": 45.87,
+      "rmse": 61.16,
       "n": 90
     },
     "hgb": {
       "mae": 46.21,
-      "rmse": 62.57,
+      "rmse": 62.04,
       "n": 90
     }
   }
