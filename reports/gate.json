@@ -1,8 +1,37 @@
 {
-  "action": "skipped",
-  "reasons": [
-    "monitor decision: healthy"
+  "action": "rejected",
+  "candidate_version": "v5",
+  "promote": false,
+  "checks": {
+    "predictions_finite": true,
+    "beats_persistence": true,
+    "beats_champion": false
+  },
+  "holdout_start": "2026-09-15",
+  "holdout_end": "2026-12-13",
+  "train_start": "2022-08-05",
+  "train_end": "2026-09-14",
+  "scores": {
+    "candidate": {
+      "mae": 46.8,
+      "rmse": 62.87,
+      "n": 90
+    },
+    "champion": {
+      "mae": 45.78,
+      "rmse": 62.69,
+      "n": 90
+    },
+    "persistence": {
+      "mae": 47.41,
+      "rmse": 66.31,
+      "n": 90
+    }
+  },
+  "champion_version": "v4",
+  "trigger": [
+    "lost skill: recent MAE 52.47 >= persistence MAE 51.39 over 30 unseen days"
   ],
-  "monitor_decision": "healthy",
+  "monitor_decision": "retrain",
   "champion_after": "v4"
 }
