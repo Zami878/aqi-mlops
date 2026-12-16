@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-15T21:56:18Z",
+  "checked_at": "2026-12-16T13:38:01Z",
   "simulated": false,
-  "data_end": "2026-12-14",
+  "data_end": "2026-12-15",
   "champion": "v4",
   "validation": {
-    "rows": 1593,
+    "rows": 1594,
     "start": "2022-08-05",
-    "end": "2026-12-14",
+    "end": "2026-12-15",
     "errors": [],
     "faults": [],
     "ok": true
@@ -14,28 +14,25 @@
   "psi": {
     "aqi": 0.2916,
     "pm2_5": 0.2916,
-    "pm10": 0.1628,
+    "pm10": 0.2044,
     "no2": 0.1847,
-    "co": 1.0137,
-    "temp": 0.2959,
-    "humidity": 0.9019,
-    "wind": 0.9515
+    "co": 0.9814,
+    "temp": 0.1731,
+    "humidity": 0.8756,
+    "wind": 0.9763
   },
   "performance": {
     "n": 30,
-    "mae": 52.47,
-    "persistence_mae": 51.39
+    "mae": 50.64,
+    "persistence_mae": 51.49
   },
   "drift_warnings": [
     "aqi",
     "co",
     "humidity",
     "pm2_5",
-    "temp",
     "wind"
   ],
-  "decision": "retrain",
-  "reasons": [
-    "lost skill: recent MAE 52.47 >= persistence MAE 51.39 over 30 unseen days"
-  ]
+  "decision": "healthy",
+  "reasons": []
 }
