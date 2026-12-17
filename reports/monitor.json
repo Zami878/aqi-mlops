@@ -1,36 +1,38 @@
 {
-  "checked_at": "2026-12-16T13:38:01Z",
+  "checked_at": "2026-12-17T08:40:55Z",
   "simulated": false,
-  "data_end": "2026-12-15",
+  "data_end": "2026-12-16",
   "champion": "v4",
   "validation": {
-    "rows": 1594,
+    "rows": 1595,
     "start": "2022-08-05",
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "errors": [],
     "faults": [],
     "ok": true
   },
   "psi": {
-    "aqi": 0.2916,
-    "pm2_5": 0.2916,
-    "pm10": 0.2044,
-    "no2": 0.1847,
+    "aqi": 0.3886,
+    "pm2_5": 0.3886,
+    "pm10": 0.3473,
+    "no2": 0.2091,
     "co": 0.9814,
-    "temp": 0.1731,
-    "humidity": 0.8756,
-    "wind": 0.9763
+    "temp": 0.3054,
+    "humidity": 1.1204,
+    "wind": 0.9838
   },
   "performance": {
     "n": 30,
-    "mae": 50.64,
-    "persistence_mae": 51.49
+    "mae": 54.68,
+    "persistence_mae": 56.14
   },
   "drift_warnings": [
     "aqi",
     "co",
     "humidity",
+    "pm10",
     "pm2_5",
+    "temp",
     "wind"
   ],
   "decision": "healthy",
